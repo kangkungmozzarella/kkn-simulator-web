@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KKN Simulator: unduh gratis untuk Android</title>
+<meta name="description" content="Tujuh hari KKN di Desa Hihu, dan kamu ketuanya. Game Android gratis tentang proker, kas yang menipis, dan warga yang selalu punya permintaan.">
+<meta name="theme-color" content="#17120E">
+<meta property="og:url" content="https://kangkungmozzarella.github.io/kkn-simulator-web/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="KKN Simulator">
+<meta property="og:description" content="Tujuh hari KKN di Desa Hihu, dan kamu ketuanya. Gratis untuk Android.">
+<meta property="og:image" content="https://kangkungmozzarella.github.io/kkn-simulator-web/gambar/bagikan.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="gambar/ikon.png">
+<link rel="apple-touch-icon" href="gambar/ikon.png">
+<link rel="preload" href="font/LondrinaSolid-Black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="gaya.css">
+</head>
+<body>
+<a class="lompat" href="#pasang">Langsung ke cara pasang</a>
+
+<!-- Papan status seperti di dalam game: hari, jam, dan kas ikut berubah selama halaman digulir. -->
+<header class="status">
+  <div class="status-isi" aria-hidden="true">
+    <span class="waktu"><i class="surya"></i><b id="hari">Hari 1</b><span id="jam">07.00</span></span>
+    <span class="kas"><b id="kas">Rp450.000</b><span>uang kas</span></span>
+  </div>
+  <a class="unduh unduh-kecil" data-unduh href="https://github.com/kangkungmozzarella/kkn-simulator-web/releases/latest/download/KKN-Simulator.apk">Unduh</a>
+</header>
+
+<main>
+<section class="kepala" data-hari="Hari 1" data-jam="07.00" data-kas="450000">
+  <div class="kepala-video" data-laju="0.35">
+    <video id="cuplikan" muted loop playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  </div>
+  <div class="kepala-teduh"></div>
+  <div class="kepala-isi" data-laju="0.16">
+    <h1><img src="gambar/judul.webp" width="1346" height="261" alt="KKN Simulator"></h1>
+    <p class="kepala-kata">Tujuh hari KKN di Desa Hihu, dan kamu ketuanya.</p>
+    <div class="tombol-baris">
+      <a class="unduh" data-unduh href="https://github.com/kangkungmozzarella/kkn-simulator-web/releases/latest/download/KKN-Simulator.apk">Unduh gratis <small>APK, 162 MB</small></a>
+      <button class="tonton" type="button" id="tonton">Tonton trailer</button>
+    </div>
+    <p class="syarat">Untuk Android 7 ke atas.</p>
+    <p class="catatan-alat" id="catatan-alat" hidden></p>
+  </div>
+  <button class="jeda" type="button" id="jeda" aria-pressed="false">Jeda video</button>
+  <div class="rumput" aria-hidden="true"><img src="gambar/pakis.webp" alt=""><img src="gambar/ilalang.webp" alt=""><img src="gambar/semak.webp" alt=""><img src="gambar/ilalang.webp" alt=""><img src="gambar/pakis.webp" alt=""><img src="gambar/semak.webp" alt=""><img src="gambar/ilalang.webp" alt=""></div>
+</section>
+
+<section class="jalan" id="regu" aria-label="Anggota kelompok" data-hari="Hari 1" data-jam="08.10" data-kas="450000">
+  <div class="jalan-layar">
+    <div class="langit" aria-hidden="true"></div>
+    <div class="bendera" aria-hidden="true"></div>
+    <img class="gunung" src="gambar/gunung.webp" alt="" aria-hidden="true">
+    <img class="layangan" src="gambar/layangan.webp" alt="" aria-hidden="true">
+    <img class="desa" src="gambar/desa.webp" alt="" aria-hidden="true">
+    <div class="rel">
+      <div class="pembuka">
+        <h2>Enam mahasiswa, satu posko.</h2>
+        <p>Satu ruang tamu, dua kamar, dan bau gabah yang tidak akan pernah kalian lupakan.</p>
+      </div>
+      <figure class="orang"><img src="gambar/ketua.webp" alt="Ketua, berjas almamater biru dan dasi merah"><figcaption><small>Ketua</small><b>Kamu</b><span>Semua masalah larinya ke kamu.</span></figcaption></figure>
+      <figure class="orang"><img src="gambar/wulan.webp" alt="Wulan, berkerudung krem"><figcaption><small>Bendahara</small><b>Wulan</b><span>Semua nota dicatat.</span></figcaption></figure>
+      <figure class="orang"><img src="gambar/raka.webp" alt="Raka, melambaikan tangan"><figcaption><small>Humas</small><b>Raka</b><span>Janji dulu, mikir belakangan.</span></figcaption></figure>
+      <figure class="orang"><img src="gambar/tika.webp" alt="Tika, membawa map cokelat"><figcaption><small>Sekretaris</small><b>Tika</b><span>Margin wajib empat senti.</span></figcaption></figure>
+      <figure class="orang"><img src="gambar/bayu.webp" alt="Bayu, memakai helm merah dan rompi oranye"><figcaption><small>Perlengkapan</small><b>Bayu</b><span>Helmnya tidak pernah dilepas.</span></figcaption></figure>
+      <figure class="orang"><img src="gambar/gilang.webp" alt="Gilang, berkaus KKN"><figcaption><small>Konsumsi</small><b>Gilang</b><span>Porsinya selalu dua.</span></figcaption></figure>
+    </div>
+    <div class="depan" aria-hidden="true"><img src="gambar/ilalang.webp" alt=""><img src="gambar/pakis.webp" alt=""><img src="gambar/ilalang.webp" alt=""><img src="gambar/semak.webp" alt=""><img src="gambar/ilalang.webp" alt=""><img src="gambar/pakis.webp" alt=""><img src="gambar/semak.webp" alt=""><img src="gambar/ilalang.webp" alt=""></div>
+  </div>
+</section>
+
+<section class="kerja" id="kerja" data-hari="Hari 1" data-jam="10.00" data-kas="450000">
+  <div class="kerja-hp">
+    <div class="hp"><div class="hp-layar" id="hp-layar"></div></div>
+  </div>
+  <div class="kerja-kata">
+    <h2>Prokernya dikerjakan pakai jarimu.</h2>
+    <article data-klip="nebang" data-kas="450000" data-hari="Hari 1" data-jam="10.00"><h3>Nebang bambu</h3><p>Plangnya butuh tiang. Kata Pak Darmo, ambil bambu yang tua, yang muda kasihan.</p></article>
+    <article data-klip="ngecat" data-kas="385000" data-hari="Hari 1" data-jam="14.00"><h3>Ngecat plang jalan</h3><p>Usap papannya dari kiri ke kanan, dua lapis.</p></article>
+    <article data-klip="ngeruk" data-kas="335000" data-hari="Hari 3" data-jam="10.30"><h3>Ngeruk selokan</h3><p>Satu ketukan, satu cangkulan. Musuhnya lumpur.</p></article>
+    <article data-klip="layangan" data-kas="335000" data-hari="Hari 4" data-jam="15.10"><h3>Nurunin layangan Adit</h3><p>Nyangkut di atap pos ronda. Bapak-bapaknya tidak mau bantu, katanya lagi rapat. Rapatnya main gaple.</p></article>
+    <article data-klip="metik" data-kas="335000" data-hari="Hari 5" data-jam="11.00"><h3>Metik jambu</h3><p>Pohon musholla, milik bersama. Arahkan galah ke buahnya.</p></article>
+  </div>
+</section>
+
+<section class="malam" data-hari="Hari 6" data-jam="23.00" data-kas="55000">
+  <div class="malam-layar">
+    <picture class="malam-latar"><source media="(max-aspect-ratio: 4/5)" srcset="gambar/malam-tegak.webp"><img src="gambar/malam.webp" alt="" loading="lazy"></picture>
+    <h2>Jam sebelas malam pintu posko digedor.</h2>
+    <div class="tamu kobra"><p class="ucap">Ketua. Bisa bikin surat?</p><img src="gambar/kobra.webp" alt="Bang Kobra, preman berkepala botak dan berkumis"></div>
+    <div class="tamu gepeng"><p class="ucap">Surat cinta. Buat mbak penjual jamu.</p><img src="gambar/gepeng.webp" alt="Gepeng, juru bicaranya, berikat kepala merah"></div>
+  </div>
+</section>
+
+<section class="pasang" id="pasang" data-hari="Hari 7" data-jam="08.00" data-kas="5000">
+  <div class="pasang-atas">
+    <h2>Cara pasang di HP</h2>
+    <p>Gamenya belum ada di Play Store, jadi filenya dipasang sendiri. Android akan bertanya dulu, dan itu wajar untuk semua aplikasi dari luar Play Store.</p>
+    <a class="unduh" data-unduh href="https://github.com/kangkungmozzarella/kkn-simulator-web/releases/latest/download/KKN-Simulator.apk">Unduh gratis <small>APK, 162 MB</small></a>
+  </div>
+  <ol class="langkah">
+    <li><img src="gambar/pasang-1.webp" width="1080" height="810" loading="lazy" alt="Daftar unduhan berisi file KKN-Simulator.apk"><p>Setelah terunduh, ketuk <b>KKN-Simulator.apk</b> di folder Download.</p></li>
+    <li><img src="gambar/pasang-2.webp" width="1080" height="810" loading="lazy" alt="Setelan instal aplikasi tidak dikenal"><p>Nyalakan <b>Izinkan dari sumber ini</b>. Cukup sekali.</p></li>
+    <li><img src="gambar/pasang-3.webp" width="1080" height="810" loading="lazy" alt="Peringatan Android dengan tombol Lanjutkan"><p>Baca peringatannya, lalu ketuk <b>Lanjutkan</b>.</p></li>
+    <li><img src="gambar/pasang-4.webp" width="1080" height="810" loading="lazy" alt="Pertanyaan ingin menginstal aplikasi ini"><p>Ketuk <b>Instal</b>, tunggu sebentar.</p></li>
+    <li><img src="gambar/pasang-5.webp" width="1080" height="810" loading="lazy" alt="Pemasangan selesai dengan tombol Buka"><p>Ketuk <b>Buka</b>. Pak Kades sudah menunggu di balai desa.</p></li>
+  </ol>
+  <p class="pasang-kaki">Gambarnya dari HP Redmi. Di merek lain tampilannya sedikit beda, urutannya kurang lebih sama.</p>
+</section>
+
+<section class="pulang" data-hari="Hari 7" data-jam="17.00" data-kas="5000">
+  <picture class="pulang-latar" data-laju="0.2"><source media="(max-aspect-ratio: 4/5)" srcset="gambar/senja-tegak.webp"><img src="gambar/senja.webp" alt="Keenam anggota kelompok melompat bersama di depan warung saat senja" loading="lazy"></picture>
+  <div class="pulang-isi">
+    <h2>Kasnya habis. Pulangnya bawa cerita.</h2>
+    <a class="unduh" data-unduh href="https://github.com/kangkungmozzarella/kkn-simulator-web/releases/latest/download/KKN-Simulator.apk">Unduh KKN Simulator <small>gratis, 162 MB</small></a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>Versi 0.29, untuk Android 7 ke atas dengan prosesor 64-bit. Sesudah terpasang, gamenya bisa dimainkan tanpa internet.</p>
+  <p>Game ini menghitung jumlah pemain secara anonim.</p>
+</footer>
+
+<dialog id="trailer" aria-label="Trailer KKN Simulator">
+  <video controls playsinline preload="none" poster="gambar/senja.webp"></video>
+  <button type="button" class="tutup">Tutup</button>
+</dialog>
+<script src="gerak.js"></script>
+</body>
+</html>
