@@ -7,6 +7,32 @@ const diam = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const jepit = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const halus = (x) => x * x * (3 - 2 * x);
 
+/* ---------- kotak saran ---------- */
+// Penerimanya Google Apps Script. Selama alamatnya kosong, kotak sarannya tidak ditampilkan.
+const ALAMAT_SARAN = 'https://script.google.com/macros/s/AKfycbymT3PyzCLOXMh2DLB-oXf86DXZIzxpfUoOnQ0sdsDwPywcL-u4IbF81d-dum_4oSMc-g/exec';
+const saran = $('#form-saran'), kabar = $('#kabar-saran'), kirim = $('button', saran);
+if (ALAMAT_SARAN) $('#saran').hidden = false;
+const beriKabar = (kata, gagal = false) => { kabar.textContent = kata; kabar.classList.toggle('gagal', gagal); };
+saran.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  if (kirim.disabled) return;
+  kirim.disabled = true;
+  beriKabar('Sedang dikirim...');
+  const batas = new AbortController();
+  const jam = setTimeout(() => batas.abort(), 25000);
+  try {
+    const r = await fetch(ALAMAT_SARAN, { method: 'POST', body: new URLSearchParams(new FormData(saran)), signal: batas.signal });
+    if ((await r.text()).trim() !== 'ok') throw new Error('ditolak');
+    saran.reset();
+    beriKabar('Terima kasih, masukanmu sudah masuk kotak saran.');
+  } catch {
+    beriKabar('Belum terkirim. Tulisanmu masih ada, coba tekan Kirim sekali lagi.', true);
+  } finally {
+    clearTimeout(jam);
+    kirim.disabled = false;
+  }
+});
+
 /* ---------- unduh ---------- */
 
 // Browser di dalam Instagram, TikTok, dan sejenisnya sering memblokir unduhan APK.

@@ -119,6 +119,34 @@
     <a class="unduh" data-unduh href="https://github.com/kangkungmozzarella/kkn-simulator-web/releases/latest/download/KKN-Simulator.apk">Unduh KKN Simulator <small>gratis, 162 MB</small></a>
   </div>
 </section>
+
+<section class="saran" id="saran" data-hari="Hari 7" data-jam="17.00" data-kas="5000" hidden>
+  <div class="saran-kata">
+    <h2>Kotak saran balai desa</h2>
+    <p>Bagian mana yang seru, mana yang bikin kesal, dan apa yang kamu pengen ada di gamenya? Tulis saja apa adanya.</p>
+  </div>
+  <form class="kertas" id="form-saran">
+    <fieldset>
+      <legend>Bintang berapa?</legend>
+      <div class="bintang">
+        <label><input type="radio" name="bintang" value="1" required><span class="saji">1 bintang, kecewa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></label>
+        <label><input type="radio" name="bintang" value="2"><span class="saji">2 bintang, kurang</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></label>
+        <label><input type="radio" name="bintang" value="3"><span class="saji">3 bintang, lumayan</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></label>
+        <label><input type="radio" name="bintang" value="4"><span class="saji">4 bintang, seru</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></label>
+        <label><input type="radio" name="bintang" value="5"><span class="saji">5 bintang, seru banget</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z"/></svg></label>
+      </div>
+    </fieldset>
+    <label class="isian">Masukan, saran, atau kritik
+      <textarea name="pesan" rows="5" maxlength="1000"></textarea>
+    </label>
+    <label class="isian">Nama <small>(boleh dikosongkan)</small>
+      <input type="text" name="nama" maxlength="40" autocomplete="off">
+    </label>
+    <label class="jebakan" aria-hidden="true">Jangan diisi <input type="text" name="situs" tabindex="-1" autocomplete="off"></label>
+    <button class="unduh" type="submit">Kirim masukan</button>
+    <p class="kabar" id="kabar-saran" role="status"></p>
+  </form>
+</section>
 </main>
 
 <footer>
