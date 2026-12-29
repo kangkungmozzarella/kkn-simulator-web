@@ -33,6 +33,69 @@ saran.addEventListener('submit', async (e) => {
   }
 });
 
+/* ---------- ulasan pemain ---------- */
+// Hanya yang sudah dicentang di Google Sheets. Kalau gagal dimuat atau masih kosong, bagiannya tidak muncul.
+const BINTANG = 'M12 1.8l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9z';
+const TAMPIL_AWAL = 6;
+function barisBintang(n) {
+  const b = document.createElement('div');
+  b.className = 'dapat';
+  b.setAttribute('role', 'img');
+  b.setAttribute('aria-label', `${n} dari 5 bintang`);
+  for (let i = 1; i <= 5; i++) {
+    const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    s.setAttribute('viewBox', '0 0 24 24');
+    s.classList.toggle('isi', i <= n);
+    p.setAttribute('d', BINTANG);
+    s.append(p);
+    b.append(s);
+  }
+  return b;
+}
+function kartuUlasan(u) {
+  const li = document.createElement('li'), pesan = document.createElement('p'), nama = document.createElement('p');
+  const kapan = new Date(u.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  pesan.textContent = u.pesan;
+  nama.className = 'dari';
+  nama.textContent = `${u.nama.trim() || 'Tanpa nama'}, ${kapan}`;
+  li.append(barisBintang(u.bintang), pesan, nama);
+  return li;
+}
+async function muatUlasan() {
+  let d;
+  try {
+    d = await (await fetch(ALAMAT_SARAN)).json();
+  } catch {
+    return;
+  }
+  if (!d.banyak) return;
+  const nilai = $('#nilai'), kotak = $('#ulasan'), lebih = $('.lebih', kotak);
+  $('b', nilai).textContent = d.rata.toLocaleString('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  $('span', nilai).textContent = `dari 5 bintang, ${d.banyak} penilaian`;
+  nilai.hidden = false;
+  if (!d.ulasan.length) return;
+  const kartu = d.ulasan.map(kartuUlasan);
+  kartu.slice(TAMPIL_AWAL).forEach((k) => { k.hidden = true; });
+  $('ul', kotak).append(...kartu);
+  lebih.hidden = kartu.length <= TAMPIL_AWAL;
+  lebih.addEventListener('click', () => {
+    kartu.forEach((k) => { k.hidden = false; });
+    lebih.hidden = true;
+    kartu[TAMPIL_AWAL].tabIndex = -1;
+    kartu[TAMPIL_AWAL].focus({ preventScroll: true });
+  });
+  kotak.hidden = false;
+}
+if (ALAMAT_SARAN) {
+  const intip = new IntersectionObserver((e) => {
+    if (!e.some((x) => x.isIntersecting)) return;
+    intip.disconnect();
+    muatUlasan();
+  }, { rootMargin: '1500px' });
+  intip.observe($('#saran'));
+}
+
 /* ---------- unduh ---------- */
 
 // Browser di dalam Instagram, TikTok, dan sejenisnya sering memblokir unduhan APK.

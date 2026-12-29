@@ -124,6 +124,7 @@
   <div class="saran-kata">
     <h2>Kotak saran balai desa</h2>
     <p>Bagian mana yang seru, mana yang bikin kesal, dan apa yang kamu pengen ada di gamenya? Tulis saja apa adanya.</p>
+    <p class="nilai" id="nilai" hidden><b></b> <span></span></p>
   </div>
   <form class="kertas" id="form-saran">
     <fieldset>
@@ -145,7 +146,13 @@
     <label class="jebakan" aria-hidden="true">Jangan diisi <input type="text" name="situs" tabindex="-1" autocomplete="off"></label>
     <button class="unduh" type="submit">Kirim masukan</button>
     <p class="kabar" id="kabar-saran" role="status"></p>
+    <p class="catatan-saran">Masukan dan namamu bisa ditampilkan di halaman ini.</p>
   </form>
+  <div class="ulasan" id="ulasan" hidden>
+    <h3>Kata yang sudah main</h3>
+    <ul></ul>
+    <button type="button" class="lebih" hidden>Tampilkan semua</button>
+  </div>
 </section>
 </main>
 
