@@ -1,7 +1,7 @@
 # KKN Simulator
 
-Halaman unduh KKN Simulator, game Android gratis tentang tujuh hari KKN di Desa Hihu.
+Halaman unduh KKN Simulator, game gratis untuk Android, Windows, dan Mac tentang tujuh hari KKN di Desa Hihu.
 
 Halamannya: https://kknsimulator.web.id/
 
-APK terbaru ada di bagian Releases.
+Versi Android, Windows, dan Mac terbaru ada di bagian Releases.

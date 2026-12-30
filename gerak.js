@@ -108,11 +108,23 @@ if (android && /Instagram|FBAN|FBAV|musical_ly|TikTok|BytedanceWebview|Line\//i.
   a.textContent = 'Buka di Chrome';
   catatan.append('Unduhan sering macet di browser bawaan aplikasi ini. ', a, ' dulu, baru unduh.');
   catatan.hidden = false;
-} else if (/iPhone|iPad|iPod/i.test(agen)) {
-  catatan.textContent = 'Gamenya baru ada untuk Android, jadi belum bisa dipasang di iPhone atau iPad.';
+} else if (/iPhone|iPad|iPod/i.test(agen) || (/Macintosh/.test(agen) && navigator.maxTouchPoints > 1)) {
+  // iPad mengaku sebagai Mac, bedanya cuma layar sentuhnya.
+  catatan.textContent = 'Gamenya ada untuk Android, Windows, dan Mac. Di iPhone dan iPad belum bisa.';
   catatan.hidden = false;
-} else if (!android) {
-  $('.syarat').textContent = 'Untuk Android 7 ke atas. Lagi di laptop? Buka halaman ini dari HP-mu supaya bisa langsung dipasang.';
+} else if (/Windows|Macintosh/.test(agen)) {
+  // Di laptop, tombol utamanya langsung menawarkan versi laptop itu.
+  const alat = /Windows/.test(agen) ? 'windows' : 'mac';
+  const pilihan = $(`[data-alat="${alat}"]`);
+  const nama = alat === 'mac' ? 'Mac' : 'Windows';
+  document.querySelectorAll('[data-unduh]').forEach((t) => {
+    t.href = pilihan.href;
+    const kecil = t.querySelector('small');
+    if (kecil) kecil.textContent = `${nama}, ${pilihan.querySelector('small').textContent}`;
+  });
+  pilihan.hidden = true;
+  $('[data-alat="android"]').hidden = false;
+  $('.syarat').textContent = (alat === 'mac' ? 'Untuk macOS 13 ke atas dengan chip Apple (M1 atau lebih baru).' : 'Untuk Windows 10 ke atas, 64-bit.') + ' Bisa dimainkan tanpa internet.';
 }
 
 /* ---------- video ---------- */
